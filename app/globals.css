@@ -1,0 +1,122 @@
+@font-face {
+  font-family: 'Rushblade';
+  src: url('/fonts/Rushblade.ttf') format('truetype'),
+       local('Rushblade');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --brand-black: #09080D;
+  --brand-purple-dark: #160B2D;
+  --brand-purple: #873EF9;
+  --brand-violet: #A855F7;
+  --brand-white: #FFFFFF;
+  --brand-offwhite: #F6F3FA;
+  --brand-lavender: #EEE7F8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  body {
+    background-color: #09080D;
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid #873EF9;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: #873EF9;
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .hero-bg-heading-wrapper {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-bg-heading {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(58px, 14vw, 220px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    text-align: center;
+    width: 100%;
+    background: linear-gradient(to bottom, rgba(168, 85, 247, 0.16) 0%, rgba(135, 62, 249, 0.02) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0.9;
+    line-height: 1;
+    will-change: transform, opacity;
+  }
+}
+
+/* Marquee animation for Services ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
